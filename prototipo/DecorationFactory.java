@@ -2,9 +2,11 @@ import java.util.HashMap;
 
 public class DecorationFactory {
 
+    private static DecorationFactory instance;
+
     private HashMap<Type, Decoration> prototypes;
 
-    public DecorationFactory() {
+    private DecorationFactory() {
         prototypes = new HashMap<>();
 
         Decoration ballPrototype = new Decoration(Type.BALL, Color.RED);
@@ -15,6 +17,13 @@ public class DecorationFactory {
 
         Decoration tipPrototype = new Decoration(Type.TIP, Color.RED);
         prototypes.put(tipPrototype.getType(), tipPrototype);
+    }
+
+    public static DecorationFactory getInstance(){
+        if (instance==null){
+            instance=new DecorationFactory();
+        }
+        return instance;
     }
 
     public Decoration createDecoration(Type type, Color color) {

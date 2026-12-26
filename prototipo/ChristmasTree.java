@@ -45,7 +45,7 @@ public class ChristmasTree {
             }
         });
 
-        factory = new DecorationFactory();
+        factory = DecorationFactory.getInstance();
         decorations = new ArrayList<>();
 
         Menu menu=new Menu(this);
@@ -70,7 +70,7 @@ public class ChristmasTree {
         JLabel decorationImage=d.getImage();
         int width = decorationImage.getIcon().getIconWidth();
         int height = decorationImage.getIcon().getIconHeight();
-        decorationImage.setBounds(350,250,width,height);
+        decorationImage.setBounds(x,y,width,height);
 
         decorationImage.addMouseListener(new MouseAdapter() {
             @Override

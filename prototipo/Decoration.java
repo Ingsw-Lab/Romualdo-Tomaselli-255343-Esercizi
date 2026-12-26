@@ -87,7 +87,7 @@ public class Decoration {
             case BALL:
                 return 150;
             case LIGHT:
-                return 50;
+                return 100;
             case TIP:
                 return 250;
             default:
